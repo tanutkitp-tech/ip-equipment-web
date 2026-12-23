@@ -25,4 +25,10 @@ export class EquipmentList {
 toggle(item: Equipment): void {
   item.status = item.status === 'available' ? 'borrowed' : 'available';
 }
+keyword = '';
+
+get filtered(): Equipment[] {
+  const text = this.keyword.trim().toLowerCase();
+  return this.equipments.filter(item => item.name.toLowerCase().includes(text));
+}
 }
