@@ -35,4 +35,7 @@ get availableCount(): number {
 return this.equipments.filter((item) => item.status ===
 'available').length;
 }
+onAdd(item: Equipment): void {
+console.log('เพิ่มในรายการยืม:', item.name);
+}
 }
